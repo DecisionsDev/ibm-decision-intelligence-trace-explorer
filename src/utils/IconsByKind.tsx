@@ -54,7 +54,7 @@ export const ExternalLibrary: CarbonIconType = NotebookReference;
 // ------------------
 //  Helper functions
 // ------------------
-function Decision20(nodeId: string) {
+function Decision20(nodeId: string, color = '#000000') {
   return (
     <svg width="20px" height="20px" viewBox="0 0 20 20" version="1.1">
       <g
@@ -67,7 +67,7 @@ function Decision20(nodeId: string) {
         <g
           id={`Group-${nodeId}`}
           transform="translate(1.000000, 2.000000)"
-          fill="#000000"
+          fill={color}
         >
           {}
           <path
@@ -96,7 +96,7 @@ function Decision20(nodeId: string) {
   );
 }
 
-export function InputData20(nodeId: string) {
+export function InputData20(nodeId: string, color = '#000000') {
   return (
     <svg width="20px" height="20px" viewBox="0 0 20 20" version="1.1">
       <g
@@ -109,7 +109,7 @@ export function InputData20(nodeId: string) {
         <g
           id={`Group-${nodeId}`}
           transform="translate(1.000000, 2.000000)"
-          fill="#000000"
+          fill={color}
         >
           {}
           <path
@@ -142,7 +142,18 @@ export function InputData20(nodeId: string) {
   );
 }
 
-export function iconByKind(id: string, kind: string): React.ReactElement {
+// Carbon green-50, blue-60 and purple-60
+const INPUT_NODE_COLOR = '#24a148';
+const DECISION_NODE_COLOR = '#0f62fe';
+const RULE_TASK_COLOR = '#0f62fe';
+const FLOW_TASK_COLOR = '#00539a';
+const FUNCTION_NODE_COLOR = '#8a3ffc';
+
+export function iconByKind(
+  id: string,
+  kind: string,
+  colored = false
+): React.ReactElement {
   
   // We are looking for the icon of another type of element
   switch (kind) {
@@ -150,14 +161,20 @@ export function iconByKind(id: string, kind: string): React.ReactElement {
       return <DecisionModel size={16} />;
     case 'ENGINE':
       return <Gears size={16} />;
+    case 'RULETASK':
+      return <Gears size={16} fill={colored ? RULE_TASK_COLOR : undefined} />;
+    case 'FLOWTASK':
+      return <Ruleflow size={16} fill={colored ? FLOW_TASK_COLOR : undefined} />;
     case 'RULEFLOW':
       return <Ruleflow size={16} />;
     case 'FUNCTIONTASK':
-      return <Flash size={16} />;
+      return (
+        <Flash size={16} fill={colored ? FUNCTION_NODE_COLOR : undefined} />
+      );
     case 'DECISION':
-      return Decision20(id);
+      return Decision20(id, colored ? DECISION_NODE_COLOR : undefined);
     case 'INPUT_NODE':
-      return InputData20(id);
+      return InputData20(id, colored ? INPUT_NODE_COLOR : undefined);
     case 'BUSINESS_RULE':
     case 'DECISION_RULE':
       return <DecisionRule size={16} />;

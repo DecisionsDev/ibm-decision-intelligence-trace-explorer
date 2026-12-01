@@ -102,7 +102,7 @@ export const ExecutionTreeView: React.FC = () => {
       
       // Get the appropriate icon kind for this record
       const iconKind = getIconKind(node.record);
-      const icon = iconByKind(node.id, iconKind);
+      const icon = iconByKind(node.id, iconKind, true);
       
       // Get rule statistics for rule-based engines
       const ruleStats = isRuleBasedEngine(node.record.recordType)

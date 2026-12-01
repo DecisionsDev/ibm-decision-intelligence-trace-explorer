@@ -100,6 +100,12 @@
     }
   }
 
+  // Carbon adds vertical padding to leaf node labels only, which makes
+  // leaf rows (e.g. input data nodes) taller than parent rows. Normalize it.
+  .cds--tree-node:not(.cds--tree-parent-node) .cds--tree-node__label {
+    padding-block: 0;
+  }
+
   .tree-node-label {
     display: flex;
     align-items: center;

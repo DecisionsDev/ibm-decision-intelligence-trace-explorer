@@ -462,10 +462,10 @@ export const getIconKind = (record: TraceRecord): string => {
       case 'FUNCTIONTASK':
         return 'FUNCTIONTASK';
       case 'FLOWTASK':
-        return 'RULEFLOW';
+        return 'FLOWTASK';
       case 'RULETASK':
       case 'SEQUENTIALTASK':
-        return 'ENGINE';
+        return 'RULETASK';
       default:
         return kindString.toUpperCase();
     }
